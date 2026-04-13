@@ -1,0 +1,85 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@page isELIgnored="false"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Admin Login</title>
+<%@include file="component/all_css.jsp"%>
+<style type="text/css">
+.login-card {
+	border-radius: 15px;
+	border: none;
+	overflow: hidden;
+}
+
+.login-header {
+	background-color: #343a40; /* Darker for admin */
+	color: white;
+	padding: 30px;
+	text-align: center;
+}
+
+.form-control:focus {
+	box-shadow: 0 0 0 0.25rem rgba(52, 58, 64, 0.15);
+	border-color: #343a40;
+}
+</style>
+</head>
+<body class="bg-light">
+	<%@include file="component/navbar.jsp"%>
+
+	<div class="container py-5">
+		<div class="row">
+			<div class="col-md-5 mx-auto">
+				<div class="card paint-card login-card shadow">
+					<div class="login-header">
+						<i class="fas fa-user-shield fa-4x mb-3"></i>
+						<h3 class="fw-bold">Admin Login</h3>
+						<p class="mb-0 text-white-50">Authorized Personnel Only</p>
+					</div>
+					<div class="card-body p-4 p-md-5">
+						<c:if test="${not empty errorMsg}">
+							<div class="alert alert-danger alert-dismissible fade show" role="alert">
+								<i class="fas fa-exclamation-circle me-2"></i> ${errorMsg}
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+							</div>
+							<c:remove var="errorMsg" scope="session" />
+						</c:if>
+						<c:if test="${not empty succMsg}">
+							<div class="alert alert-success alert-dismissible fade show" role="alert">
+								<i class="fas fa-check-circle me-2"></i> ${succMsg}
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+							</div>
+							<c:remove var="succMsg" scope="session" />
+						</c:if>
+
+						<form action="adminLogin" method="post">
+							<div class="mb-4">
+								<label class="form-label fw-bold">Email address</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+									<input required name="email" type="email" class="form-control bg-light border-start-0" placeholder="admin@example.com">
+								</div>
+							</div>
+							<div class="mb-4">
+								<label class="form-label fw-bold">Password</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+									<input required name="password" type="password" class="form-control bg-light border-start-0" placeholder="Enter password">
+								</div>
+							</div>
+							<div class="mb-4 d-grid">
+								<button type="submit" class="btn btn-dark btn-lg shadow-sm">Login to Admin Portal</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>
